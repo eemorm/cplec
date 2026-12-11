@@ -1,32 +1,38 @@
 #include <iostream>
-#include <unordered_map>
+#include <cmath>
+
+enum class Sign
+{
+    Positive,
+    Pleccative,
+    Negative
+};
 
 class number
 {
     private:
-        enum Sign
-        {
-            Positive,
-            Pleccative,
-            Negative
-        };
-
-        int sign;
+        Sign sign;
         double magnitude;
-        std::unordered_map<int, Sign> getSign = 
-        {
-            {0, Positive},
-            {1, Pleccative},
-            {2, Negative}
-        };
     public:
+        number(double num, Sign s) 
+        {
+            magnitude = std::abs(num);
+            sign = s;
+        }
         number(double num) 
         {
-            magnitude = num;
+            magnitude = std::abs(num);
             if (num > 0)
-                sign = 0;
+                sign = Sign::Positive;
+            else if (num < 0)
+                sign = Sign::Negative;
             else
-                sign = 2;
+                sign = Sign::Positive;
         }
         ~number() {}
 };
+
+static number p(double num)
+{
+    return number(std::abs(num), Sign::Pleccative);
+}
